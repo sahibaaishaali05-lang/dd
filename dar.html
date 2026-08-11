@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You ❤️</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#070506;
+    color:#f5eeee;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+}
+
+
+/* BACKGROUND GLOW */
+
+body::before{
+    content:"";
+    position:fixed;
+    width:550px;
+    height:550px;
+    left:-220px;
+    top:-220px;
+    background:rgba(130,15,45,.18);
+    filter:blur(140px);
+    border-radius:50%;
+    z-index:-2;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:550px;
+    height:550px;
+    right:-220px;
+    bottom:-220px;
+    background:rgba(120,10,40,.15);
+    filter:blur(140px);
+    border-radius:50%;
+    z-index:-2;
+}
+
+
+/* FLOATING HEARTS */
+
+.bg-heart{
+    position:fixed;
+    bottom:-30px;
+    color:#9c2942;
+    opacity:.16;
+    pointer-events:none;
+    z-index:-1;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.2;
+    }
+
+    100%{
+        transform:translateY(-110vh) rotate(30deg);
+        opacity:0;
+    }
+
+}
+
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:25px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.top-text{
+    color:#94616a;
+    letter-spacing:7px;
+    font-size:10px;
+    margin-bottom:30px;
+    animation:fadeDown 1.5s ease;
+}
+
+.hero h1{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(70px,12vw,145px);
+    font-weight:400;
+    line-height:.8;
+    animation:fadeUp 1.5s ease;
+}
+
+.hero h1 span{
+    display:block;
+    color:#a52d46;
+    font-style:italic;
+}
+
+.hero p{
+    max-width:570px;
+    margin:45px auto 35px;
+    color:#93888a;
+    font-size:14px;
+    line-height:2;
+    animation:fadeUp 2s ease;
+}
+
+.enter{
+    display:inline-block;
+    padding:15px 38px;
+    border:1px solid #56252f;
+    color:#ddd;
+    text-decoration:none;
+    font-size:10px;
+    letter-spacing:4px;
+    transition:.5s;
+    animation:fadeUp 2.3s ease;
+}
+
+.enter:hover{
+    background:#8d2038;
+    border-color:#8d2038;
+    box-shadow:0 0 35px rgba(150,30,55,.4);
+    transform:translateY(-3px);
+}
+
+.scroll{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#51494b;
+    font-size:9px;
+    letter-spacing:4px;
+}
+
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes fadeDown{
+
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+
+/* COMMON SECTION */
+
+section{
+    padding:120px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:65px;
+}
+
+.title small{
+    color:#985663;
+    letter-spacing:5px;
+    font-size:9px;
+}
+
+.title h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:52px;
+    font-weight:400;
+    margin-top:12px;
+}
+
+
+/* BIRTHDAY LETTER */
+
+.letter{
+    max-width:850px;
+    margin:auto;
+}
+
+.letter-box{
+    padding:65px 45px;
+    border-top:1px solid #301b20;
+    border-bottom:1px solid #301b20;
+    text-align:center;
+}
+
+.letter-box h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:44px;
+    font-weight:400;
+    margin-bottom:35px;
+}
+
+.letter-box h2 span{
+    color:#a82c45;
+}
+
+.letter-box p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:22px;
+    line-height:1.9;
+    color:#d0c5c7;
+}
+
+.red{
+    color:#b5364e;
+    font-style:italic;
+}
+
+.last-line{
+    margin-top:38px;
+    font-size:29px !important;
+    color:#e4d7d9 !important;
+}
+
+
+/* HEART DIVIDER */
+
+.divider{
+    text-align:center;
+    margin:70px 0 20px;
+    color:#8e263e;
+    letter-spacing:15px;
+}
+
+
+/* PHOTO SECTION */
+
+.photos-section{
+    padding-top:80px;
+}
+
+.photos{
+    max-width:1000px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.photo{
+    height:430px;
+    background:#100b0d;
+    border:1px solid #2a181d;
+    overflow:hidden;
+    position:relative;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s;
+}
+
+.photo:hover img{
+    transform:scale(1.07);
+}
+
+.photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,.3),
+        transparent
+    );
+    pointer-events:none;
+}
+
+
+/* SECRET */
+
+.secret{
+    text-align:center;
+    padding:150px 20px;
+}
+
+.secret h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:60px;
+    font-weight:400;
+}
+
+.secret p{
+    color:#766b6d;
+    font-size:12px;
+    margin-top:12px;
+}
+
+.secret button{
+    margin-top:38px;
+    padding:15px 38px;
+    background:transparent;
+    border:1px solid #642837;
+    color:#ddd;
+    cursor:pointer;
+    font-size:10px;
+    letter-spacing:3px;
+    transition:.5s;
+}
+
+.secret button:hover{
+    background:#8d2038;
+    box-shadow:0 0 30px rgba(140,30,55,.4);
+}
+
+.hidden{
+    display:none;
+    max-width:700px;
+    margin:45px auto 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;
+    line-height:1.9;
+    color:#d0c2c5;
+}
+
+.hidden.show{
+    display:block;
+    animation:appear 1.5s ease;
+}
+
+@keyframes appear{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+        filter:blur(4px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+        filter:blur(0);
+    }
+
+}
+
+
+/* FINAL */
+
+.final{
+    text-align:center;
+    padding:130px 20px 100px;
+}
+
+.final small{
+    color:#80525b;
+    letter-spacing:5px;
+    font-size:9px;
+}
+
+.final h2{
+    font-family:'Cormorant Garamond',serif;
+    font-size:clamp(55px,9vw,100px);
+    font-weight:400;
+    margin:25px 0;
+}
+
+.final h2 span{
+    color:#a42d46;
+    font-style:italic;
+}
+
+.final p{
+    color:#5f5759;
+    font-size:10px;
+    letter-spacing:3px;
+}
+
+.heart-beat{
+    color:#9d2841;
+    display:inline-block;
+    animation:beat 1.3s infinite;
+}
+
+@keyframes beat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    15%{
+        transform:scale(1.25);
+    }
+
+    30%{
+        transform:scale(1);
+    }
+
+    45%{
+        transform:scale(1.15);
+    }
+
+}
+
+
+/* CLICK HEARTS */
+
+.click-heart{
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+    color:#b5324c;
+    font-size:20px;
+    animation:heartPop 1.2s ease-out forwards;
+}
+
+@keyframes heartPop{
+
+    0%{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(.5);
+    }
+
+    50%{
+        opacity:1;
+        transform:translate(-50%,-100px) scale(1.2);
+    }
+
+    100%{
+        opacity:0;
+        transform:translate(-50%,-180px) scale(.7);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    section{
+        padding:90px 7%;
+    }
+
+    .letter-box{
+        padding:45px 20px;
+    }
+
+    .letter-box p{
+        font-size:20px;
+    }
+
+    .letter-box h2{
+        font-size:37px;
+    }
+
+    .photos{
+        grid-template-columns:1fr;
+    }
+
+    .photo{
+        height:430px;
+    }
+
+    .title h2{
+        font-size:43px;
+    }
+
+    .hidden{
+        font-size:21px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+<div class="top-text">
+12 • AUGUST • 2026
+</div>
+
+<h1>
+For You,
+<span>Darsheel</span>
+</h1>
+
+<p>
+
+Some things are easier to write than to say.
+So I made you a little corner of the internet
+where I could put them all.
+
+</p>
+
+<a href="#birthday" class="enter">
+OPEN THIS
+</a>
+
+</div>
+
+<div class="scroll">
+SCROLL ↓
+</div>
+
+</header>
+
+
+
+<!-- BIRTHDAY -->
+
+<section id="birthday">
+
+<div class="title">
+
+<small>A LITTLE SOMETHING FOR YOU</small>
+
+<h2>Today is about you.</h2>
+
+</div>
+
+
+<div class="letter">
+
+<div class="letter-box">
+
+<h2>
+<span>Happy Birthday darsheel!</span> ❤️
+</h2>
+
+
+<p>
+
+Today you’re officially one year older
+and finally <span class="red">20!</span> 🥹
+
+<br><br>
+
+I hope this new year of your life brings you
+all the happiness, success and peace you deserve.
+
+<br><br>
+
+We’ve been together for so long, and yes,
+we’ve both made mistakes and had our ups and downs,
+but through everything, you’ve always been
+very special to me.
+
+<br><br>
+
+You’re genuinely precious to me,
+and I just want to see you happy
+and doing well in life.
+
+<br><br>
+
+Keep that cute little-kid side of yours alive
+and always keep smiling. 🫶🏻
+
+<br><br>
+
+May all your dreams come true,
+and may my blessings always be with you.
+
+</p>
+
+
+<p class="last-line">
+
+Happy 20th, my favourite person! ❤️🎂
+
+</p>
+
+</div>
+
+</div>
+
+
+<div class="divider">
+♥　♥　♥
+</div>
+
+</section>
+
+
+
+<!-- PHOTOS ONLY -->
+
+<section class="photos-section">
+
+<div class="title">
+
+<small>JUST A FEW MEMORIES</small>
+
+<h2>Somewhere between moments.</h2>
+
+</div>
+
+
+<div class="photos">
+
+<div class="photo">
+<img src="c:\Users\hp\Downloads\WhatsApp Image 2026-08-11 at 8.06.13 AM.jpeg" alt="Memory">
+</div>
+
+<div class="photo">
+<img src="c:\Users\hp\Downloads\WhatsApp Image 2026-08-11 at 8.06.13 AM (1).jpeg" alt="Memory">
+</div>
+
+<div class="photo">
+<img src="c:\Users\hp\Downloads\WhatsApp Image 2026-08-11 at 8.06.13 AM (2).jpeg" alt="Memory">
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- SECRET -->
+
+<section class="secret">
+
+<h2>
+One last thing...
+</h2>
+
+<p>
+Something I wanted you to read.
+</p>
+
+
+<button onclick="openSecret()">
+OPEN ❤️
+</button>
+
+
+<div class="hidden" id="secretMessage">
+
+I could have just sent you a birthday text...
+
+<br><br>
+
+but you deserve something a little more
+special than just a few words on a screen.
+
+<br><br>
+
+We've had our good days,
+our bad days,
+our silly arguments,
+our laughs,
+and countless little moments.
+
+<br><br>
+
+And through all of it,
+you've remained someone
+who is genuinely precious to me.
+
+<br><br>
+
+So today, I just hope you smile a little more,
+worry a little less,
+and remember that someone is always
+wishing the very best for you.
+
+<br><br>
+
+May this year be beautiful for you.
+
+<br><br>
+
+<strong>
+Keep smiling. ❤️
+</strong>
+
+</div>
+
+</section>
+
+
+
+<!-- END -->
+
+<section class="final">
+
+<small>
+UNTIL THE NEXT CHAPTER
+</small>
+
+
+<h2>
+For
+<span>Darsheel ❤️</span>
+</h2>
+
+
+<p>
+MADE WITH <span class="heart-beat">♥</span>
+AND A LITTLE BIT OF CODE
+</p>
+
+</section>
+
+
+
+<script>
+
+
+/* =====================================
+   CLICK ANYWHERE = HEART BURST
+===================================== */
+
+document.addEventListener("click", function(e){
+
+    for(let i=0;i<6;i++){
+
+        setTimeout(function(){
+
+            const heart =
+                document.createElement("div");
+
+            heart.className="click-heart";
+
+            const symbols=[
+                "♥",
+                "♡",
+                "❤",
+                "💗"
+            ];
+
+            heart.innerHTML=
+                symbols[
+                    Math.floor(
+                        Math.random()*symbols.length
+                    )
+                ];
+
+            heart.style.left=
+                (e.clientX + (Math.random()*60-30))
+                +"px";
+
+            heart.style.top=
+                (e.clientY + (Math.random()*30-15))
+                +"px";
+
+            heart.style.fontSize=
+                (15+Math.random()*18)+"px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function(){
+                heart.remove();
+            },1300);
+
+        },i*70);
+
+    }
+
+});
+
+
+
+/* =====================================
+   SECRET MESSAGE
+===================================== */
+
+function openSecret(){
+
+    const message =
+        document.getElementById("secretMessage");
+
+    message.classList.add("show");
+
+    for(let i=0;i<25;i++){
+
+        setTimeout(function(){
+
+            const heart =
+                document.createElement("div");
+
+            heart.className="click-heart";
+
+            heart.innerHTML="♥";
+
+            heart.style.left=
+                (window.innerWidth/2 +
+                (Math.random()*180-90))+"px";
+
+            heart.style.top=
+                (window.innerHeight/2 +
+                (Math.random()*80-40))+"px";
+
+            document.body.appendChild(heart);
+
+            setTimeout(function(){
+                heart.remove();
+            },1300);
+
+        },i*50);
+
+    }
+
+}
+
+
+
+/* =====================================
+   BACKGROUND HEARTS
+===================================== */
+
+function createBackgroundHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className="bg-heart";
+
+    heart.innerHTML =
+        Math.random() > .5 ? "♥" : "♡";
+
+    heart.style.left =
+        Math.random()*100+"vw";
+
+    heart.style.fontSize =
+        (12+Math.random()*24)+"px";
+
+    heart.style.animationDuration =
+        (8+Math.random()*8)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(function(){
+        heart.remove();
+    },16000);
+
+}
+
+
+setInterval(createBackgroundHeart,900);
+
+
+for(let i=0;i<8;i++){
+
+    setTimeout(
+        createBackgroundHeart,
+        i*500
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
